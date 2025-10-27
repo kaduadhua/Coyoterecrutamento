@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coyote Transportes - Contrato</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- Header -->
+    <header class="bg-gray-900 text-white py-6 shadow-md">
+        <div class="container mx-auto flex justify-between items-center px-6">
+            <h1 class="text-2xl font-bold tracking-wide">Coyote Transportes</h1>
+            <nav class="space-x-6">
+                <a href="#formulario" class="hover:text-gray-400">Formulário</a>
+                <a href="#contrato" class="hover:text-gray-400">Contrato</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Formulário -->
+    <section id="formulario" class="py-16 bg-white">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-3xl font-bold mb-8 text-center">Preencha o Formulário de Contrato</h2>
+            <div class="bg-gray-100 p-8 rounded-lg shadow-md space-y-6">
+                <!-- Campos -->
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Nome Completo (RP)</label>
+                        <input id="nome" type="text"
+                            class="w-full border border-gray-300 rounded px-3 py-2 focus:ring-2 focus:ring-gray-900 outline-none" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Idade</label>
+                        <input id="idade" type="number"
+                            class="w-full border border-gray-300 rounded px-3 py-2 focus:ring-2 focus:ring-gray-900 outline-none" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Categoria da CNH</label>
+                        <input id="cnh" type="text"
+                            class="w-full border border-gray-300 rounded px-3 py-2 focus:ring-2 focus:ring-gray-900 outline-none" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Telefone (RP)</label>
+                        <input id="telefone" type="text"
+                            class="w-full border border-gray-300 rounded px-3 py-2 focus:ring-2 focus:ring-gray-900 outline-none" />
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-semibold mb-1">Discord / Nick</label>
+                        <input id="discord" type="text"
+                            class="w-full border border-gray-300 rounded px-3 py-2 focus:ring-2 focus:ring-gray-900 outline-none" />
+                    </div>
+                </div>
+
+                <hr class="border-gray-300">
+
+                <!-- Informações Profissionais -->
+                <h3 class="text-xl font-bold mb-4">Informações Profissionais</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Cargo Pretendido</label>
+                        <input id="cargo" type="text"
+                            class="w-full border border-gray-300 rounded px-3 py-2 focus:ring-2 focus:ring-gray-900 outline-none" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Tempo de Experiência</label>
+                        <input id="tempoExperiencia" type="text"
+                            class="w-full border border-gray-300 rounded px-3 py-2 focus:ring-2 focus:ring-gray-900 outline-none" />
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-semibold mb-1">Experiência Anterior</label>
+                        <textarea id="experiencia" rows="3"
+                            class="w-full border border-gray-300 rounded px-3 py-2 focus:ring-2 focus:ring-gray-900 outline-none"></textarea>
+                    </div>
+                </div>
+
+                <!-- Checkboxes -->
+                <div class="flex flex-wrap gap-6 mt-4">
+                    <label class="flex items-center gap-2"><input type="checkbox" id="possuiVeiculo" /> Possui veículo
+                        próprio?</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" id="disponibilidadeComboios" />
+                        Disponibilidade para comboios?</label>
+                </div>
+
+                <div class="mt-4">
+                    <span class="text-sm font-semibold mb-1 block">Horários disponíveis:</span>
+                    <label class="flex items-center gap-2"><input type="checkbox" id="manha" /> Manhã</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" id="tarde" /> Tarde</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" id="noite" /> Noite</label>
+                </div>
+
+                <div class="mt-4">
+                    <label class="block text-sm font-semibold mb-1">Observações</label>
+                    <textarea id="observacoes" rows="3"
+                        class="w-full border border-gray-300 rounded px-3 py-2 focus:ring-2 focus:ring-gray-900 outline-none"></textarea>
+                </div>
+
+                <!-- Botões -->
+                <div class="flex flex-wrap gap-4 mt-6">
+                    <button id="saveBtn"
+                        class="bg-green-600 hover:bg-green-500 text-white py-2 px-4 rounded-lg font-bold transition">Salvar</button>
+                    <button id="clearBtn"
+                        class="bg-red-600 hover:bg-red-500 text-white py-2 px-4 rounded-lg font-bold transition">Limpar</button>
+                    <button id="printBtn"
+                        class="bg-blue-600 hover:bg-blue-500 text-white py-2 px-4 rounded-lg font-bold transition">Imprimir
+                        / PDF</button>
+                    <button id="sendDiscordBtn"
+                        class="bg-purple-600 hover:bg-purple-500 text-white py-2 px-4 rounded-lg font-bold transition">Enviar
+                        para Discord</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visualização do Contrato -->
+    <section id="contrato" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-3xl font-bold mb-6 text-center">Contrato de Trabalho — Coyote Transportes</h2>
+            <div class="bg-white p-6 rounded-lg shadow-md space-y-4 text-gray-900">
+                <div><strong>Nome Completo (RP):</strong> <span id="c_nome">________________________</span></div>
+                <div><strong>Idade:</strong> <span id="c_idade">______</span> anos</div>
+                <div><strong>Categoria da CNH:</strong> <span id="c_cnh">________________________</span></div>
+                <div><strong>Telefone (RP):</strong> <span id="c_telefone">________________________</span></div>
+                <div><strong>Discord/Nick:</strong> <span id="c_discord">________________________</span></div>
+                <div><strong>Cargo Pretendido:</strong> <span id="c_cargo">________________________</span></div>
+                <div><strong>Tempo de Experiência:</strong> <span
+                        id="c_tempoExperiencia">________________________</span></div>
+                <div><strong>Experiência Anterior:</strong> <span id="c_experiencia">________________________</span>
+                </div>
+                <div><strong>Possui veículo próprio?</strong> <span id="c_veiculo">Não</span></div>
+                <div><strong>Disponibilidade para comboios?</strong> <span id="c_comboio">Não</span></div>
+                <div><strong>Horários disponíveis:</strong> <span id="c_horarios">-</span></div>
+                <div><strong>Observações:</strong> <span id="c_observacoes">-</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="bg-gray-900 text-gray-400 py-6 text-center text-sm">
+        © 2025 Coyote Transportes — Todos os direitos reservados.
+    </footer>
+
+    <script>
+        const STORAGE_KEY = 'coyote_contrato_html';
+
+        function updateContrato() {
+            document.getElementById('c_nome').textContent = document.getElementById('nome').value || '________________________';
+            document.getElementById('c_idade').textContent = document.getElementById('idade').value || '______';
+            document.getElementById('c_cnh').textContent = document.getElementById('cnh').value || '________________________';
+            document.getElementById('c_telefone').textContent = document.getElementById('telefone').value || '________________________';
+            document.getElementById('c_discord').textContent = document.getElementById('discord').value || '________________________';
+            document.getElementById('c_cargo').textContent = document.getElementById('cargo').value || '________________________';
+            document.getElementById('c_tempoExperiencia').textContent = document.getElementById('tempoExperiencia').value || '________________________';
+            document.getElementById('c_experiencia').textContent = document.getElementById('experiencia').value || '________________________';
+            document.getElementById('c_veiculo').textContent = document.getElementById('possuiVeiculo').checked ? 'Sim' : 'Não';
+            document.getElementById('c_comboio').textContent = document.getElementById('disponibilidadeComboios').checked ? 'Sim' : 'Não';
+            const horarios = ['manha', 'tarde', 'noite'].filter(id => document.getElementById(id).checked).map(h => h.charAt(0).toUpperCase() + h.slice(1));
+            document.getElementById('c_horarios').textContent = horarios.length ? horarios.join(', ') : '-';
+            document.getElementById('c_observacoes').textContent = document.getElementById('observacoes').value || '-';
+        }
+
+        function saveForm() {
+            const data = {};
+            ['nome', 'idade', 'cnh', 'telefone', 'discord', 'cargo', 'tempoExperiencia', 'experiencia', 'possuiVeiculo', 'disponibilidadeComboios', 'manha', 'tarde', 'noite', 'observacoes'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el.type === 'checkbox') data[id] = el.checked; else data[id] = el.value;
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            updateContrato();
+            alert('Formulário salvo!');
+        }
+
+        function loadForm() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            const data = JSON.parse(raw);
+            Object.keys(data).forEach(k => {
+                const el = document.getElementById(k);
+                if (el) {
+                    if (el.type === 'checkbox') el.checked = data[k]; else el.value = data[k];
+                }
+            });
+            updateContrato();
+        }
+
+        function clearForm() {
+            if (!confirm('Limpar todos os campos?')) return;
+            document.querySelectorAll('input,textarea').forEach(el => {
+                if (el.type === 'checkbox') el.checked = false; else el.value = '';
+            });
+            updateContrato();
+            localStorage.removeItem(STORAGE_KEY);
+        }
+
+        async function sendToDiscord() {
+            updateContrato();
+            const data = {
+                content: `**Novo Contrato Coyote Transportes**\n` +
+                    `Nome: ${document.getElementById('nome').value}\n` +
+                    `Idade: ${document.getElementById('idade').value}\n` +
+                    `CNH: ${document.getElementById('cnh').value}\n` +
+                    `Telefone: ${document.getElementById('telefone').value}\n` +
+                    `Discord/Nick: ${document.getElementById('discord').value}\n` +
+                    `Cargo: ${document.getElementById('cargo').value}\n` +
+                    `Experiência: ${document.getElementById('experiencia').value}\n` +
+                    `Possui Veículo: ${document.getElementById('possuiVeiculo').checked ? 'Sim' : 'Não'}\n` +
+                    `Disponibilidade Comboios: ${document.getElementById('disponibilidadeComboios').checked ? 'Sim' : 'Não'}\n` +
+                    `Horários: ${['manha', 'tarde', 'noite'].filter(h => document.getElementById(h).checked).join(', ')}\n` +
+                    `Observações: ${document.getElementById('observacoes').value}`
+            };
+
+            const webhookURL = 'https://discord.com/api/webhooks/1432500085987737795/LbDuHoVluQsv0-Q8VGOA7wQ0ON-qfvgu0-MJQDRRkX5OkL3jUVgi8hvIcrsfgLxCJniH';
+
+            try {
+                const res = await fetch(webhookURL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (res.ok) alert('Formulário enviado para Discord!');
+                else alert('Erro ao enviar para Discord.');
+            } catch (e) {
+                console.error(e);
+                alert('Erro ao enviar para Discord.');
+            }
+        }
+
+        document.getElementById('saveBtn').addEventListener('click', saveForm);
+        document.getElementById('clearBtn').addEventListener('click', clearForm);
+        document.getElementById('printBtn').addEventListener('click', () => window.print());
+        document.getElementById('sendDiscordBtn').addEventListener('click', sendToDiscord);
+        document.querySelectorAll('input,textarea').forEach(el => el.addEventListener('input', updateContrato));
+
+        loadForm();
+    </script>
+</body>
+
+</html>
